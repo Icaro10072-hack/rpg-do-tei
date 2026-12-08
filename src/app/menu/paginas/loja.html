@@ -1,0 +1,76 @@
+<section id="pagina-loja-rpg" class="pagina-menu-rpg pagina-menu-ativa">
+  <div class="cabecalho-secao-menu cabecalho-pagina-menu">
+    <div>
+      <span class="etiqueta-menu">MERCADO DIÁRIO</span>
+      <h2>Loja da arena</h2>
+    </div>
+    <p>
+      Seis ofertas por dia: presente grátis, cópia de carta descoberta, baús das três eras e Baú
+      Supremo.
+    </p>
+  </div>
+
+  <div id="grade-loja-rpg" class="grade-loja-rpg">
+    @for (oferta of loja.ofertas(); track oferta.id) {
+      @let comprada = loja.foiComprada(oferta);
+      <article
+        class="oferta-loja-rpg"
+        [class]="'oferta-' + oferta.tipo + '-rpg' + (oferta.era ? ' loja-era-' + oferta.era : '')"
+        [class.oferta-comprada-rpg]="comprada"
+      >
+        <span class="era-oferta-rpg">{{ oferta.etiqueta }}</span>
+        @if (oferta.carta) {
+          <img [src]="oferta.carta.img" [alt]="'Carta ' + oferta.carta.nome" />
+        } @else if (oferta.imagem) {
+          <img [src]="oferta.imagem" alt="" />
+        } @else {
+          <span class="icone-oferta-loja-rpg" aria-hidden="true">{{ oferta.icone }}</span>
+        }
+        <h3>{{ oferta.titulo }}</h3>
+        <p>{{ oferta.descricao }}</p>
+        <button type="button" [disabled]="comprada" (click)="loja.comprar(oferta)">
+          {{
+            comprada ? 'Resgatado' : oferta.preco === 0 ? 'Resgatar grátis' : '🪙 ' + oferta.preco
+          }}
+        </button>
+      </article>
+    }
+  </div>
+  <p id="mensagem-loja-rpg" class="mensagem-loja-rpg" aria-live="polite">{{ loja.mensagem() }}</p>
+
+  <section class="troca-repetidas-rpg" aria-labelledby="titulo-troca-repetidas-rpg">
+    <div>
+      <span class="etiqueta-menu">CARTAS REPETIDAS</span>
+      <h3 id="titulo-troca-repetidas-rpg">Troque 3 cópias extras por uma carta nova</h3>
+      <p>
+        A cópia principal permanece na coleção. Você escolhe qual carta nova quer receber entre as
+        eras já alcançadas.
+      </p>
+    </div>
+    <div id="lista-trocas-rpg" class="lista-trocas-rpg">
+      @if (loja.elegiveisParaTroca().length === 0 || !loja.existemNovasParaTroca()) {
+        <p class="troca-repetidas-vazia-rpg">
+          {{
+            !loja.existemNovasParaTroca()
+              ? 'Todas as cartas disponíveis já foram descobertas.'
+              : 'Nenhuma carta possui ' + loja.copiasParaTroca + ' cópias extras ainda.'
+          }}
+        </p>
+      } @else {
+        @for (carta of loja.elegiveisParaTroca(); track carta.id) {
+          <article>
+            <img [src]="carta.img" [alt]="'Carta ' + catalogo.nomeExibicao(carta)" />
+            <div>
+              <strong>{{ catalogo.nomeExibicao(carta) }}</strong
+              ><small>x{{ progresso.quantidade(carta.id) }} na coleção</small>
+            </div>
+            <button type="button" (click)="trocar(carta)">Trocar {{ loja.copiasParaTroca }}</button>
+          </article>
+        }
+      }
+    </div>
+    <p id="mensagem-troca-rpg" class="mensagem-troca-rpg" aria-live="polite">
+      {{ loja.mensagemTroca() }}
+    </p>
+  </section>
+</section>

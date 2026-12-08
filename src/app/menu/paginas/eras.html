@@ -1,0 +1,45 @@
+<section id="pagina-eras-rpg" class="pagina-menu-rpg pagina-menu-ativa">
+  <div class="cabecalho-secao-menu cabecalho-pagina-menu">
+    <div>
+      <span class="etiqueta-menu">LINHA DO TEMPO</span>
+      <h2>Jornada pelas eras</h2>
+    </div>
+    <p>
+      Cartas garantidas aparecem em momentos especiais; entre elas, a trilha alterna moedas e baús
+      até o marco final de 2026 pontos.
+    </p>
+  </div>
+  <div id="linha-tempo-eras" class="linha-tempo-eras">
+    @for (bloco of blocos(); track bloco.id) {
+      <article class="bloco-era-rpg" [class]="'era-' + bloco.id">
+        <header>
+          <span class="icone-bloco-era">{{ bloco.icone }}</span>
+          <div>
+            <small>ERA {{ bloco.numero }}</small>
+            <h3>{{ bloco.nome }}</h3>
+            <p>{{ bloco.texto }}</p>
+          </div>
+          <strong>{{ bloco.liberadas }}/{{ bloco.total }}</strong>
+        </header>
+        <div class="trilha-recompensas-era">
+          @for (marco of bloco.marcos; track $index) {
+            <div
+              class="marco-carta-era"
+              [class.marco-liberado]="marco.recebido"
+              [class.marco-bloqueado]="!marco.recebido"
+            >
+              <span class="ponto-linha-era">{{ marco.recebido ? '✓' : '🔒' }}</span>
+              @if (marco.carta) {
+                <img [src]="marco.carta.img" alt="" />
+              } @else {
+                <span class="icone-premio-era">{{ marco.icone }}</span>
+              }
+              <strong>{{ marco.titulo }}</strong>
+              <small>{{ marco.pontos }} pts{{ marco.suporte ? ' · suporte' : '' }}</small>
+            </div>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>

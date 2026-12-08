@@ -1,0 +1,48 @@
+<section id="tela-inicio-rpg" aria-label="Tela inicial do RPG do T&Í">
+  <header class="topo-menu-rpg">
+    <div class="marca-rpg">
+      <img src="fotos/icone.png" alt="" class="marca-rpg-icone" />
+      <div>
+        <span class="marca-rpg-selo">ARENA DAS ERAS</span>
+        <strong>RPG do T&Í</strong>
+      </div>
+    </div>
+
+    <div class="placar-menu-rpg" aria-label="Seu progresso">
+      <div>
+        <span aria-hidden="true">🏆</span><strong id="menu-pontos">{{ progresso.pontos() }}</strong
+        ><small>Pontos</small>
+      </div>
+      <div>
+        <span aria-hidden="true">🪙</span><strong id="menu-moedas">{{ progresso.moedas() }}</strong
+        ><small>Moedas</small>
+      </div>
+    </div>
+  </header>
+
+  <main class="corpo-menu-rpg">
+    <router-outlet />
+  </main>
+
+  <app-carta-modal />
+
+  <nav class="navegacao-menu-rpg" aria-label="Navegação da tela inicial">
+    <button type="button" routerLink="/cartas" routerLinkActive="nav-menu-ativo">
+      <span aria-hidden="true">▣</span>Cartas
+    </button>
+    <button
+      type="button"
+      routerLink="/"
+      routerLinkActive="nav-menu-ativo"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <span aria-hidden="true">⌂</span>Início
+    </button>
+    <button type="button" routerLink="/loja" routerLinkActive="nav-menu-ativo">
+      <span aria-hidden="true">🛒</span>Loja
+    </button>
+  </nav>
+</section>
+
+<app-abertura-bau />
+<app-modal-troca />

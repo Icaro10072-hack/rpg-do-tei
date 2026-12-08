@@ -1,0 +1,64 @@
+@if (loja.trocaPendente(); as origem) {
+  <div
+    class="modal-troca-rpg"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-escolha-troca-rpg"
+    (click)="fundo($event)"
+  >
+    <article class="modal-troca-conteudo-rpg">
+      <button
+        type="button"
+        class="fechar-modal-troca-rpg"
+        aria-label="Cancelar troca"
+        (click)="loja.cancelarTroca()"
+      >
+        ×
+      </button>
+      <span class="etiqueta-menu">TROCA DE CARTAS</span>
+      <h2 id="titulo-escolha-troca-rpg">Escolha sua nova carta</h2>
+      <p class="resumo-troca-rpg">
+        Você entregará {{ loja.copiasParaTroca }} cópias extras de
+        <strong>{{ catalogo.nomeExibicao(origem) }}</strong>. A cópia principal continuará na
+        coleção.
+      </p>
+      <div class="opcoes-troca-rpg" role="listbox" aria-label="Cartas disponíveis para receber">
+        @for (carta of opcoes(); track carta.id) {
+          <button
+            type="button"
+            class="opcao-troca-rpg"
+            [class.selecionada]="selecionada()?.id === carta.id"
+            role="option"
+            [attr.aria-selected]="selecionada()?.id === carta.id"
+            (click)="selecionada.set(carta)"
+          >
+            <img [src]="carta.img" alt="" />
+            <strong>{{ catalogo.nomeExibicao(carta) }}</strong>
+            <small>{{ eras[carta.era].nome }}</small>
+            <span>Escolher</span>
+          </button>
+        }
+      </div>
+      <p class="selecao-troca-rpg" aria-live="polite">
+        {{
+          selecionada()
+            ? catalogo.nomeExibicao(selecionada()!) + ' será adicionada à sua coleção.'
+            : 'Selecione uma carta para continuar.'
+        }}
+      </p>
+      <div class="acoes-modal-troca-rpg">
+        <button type="button" class="cancelar-troca-rpg" (click)="loja.cancelarTroca()">
+          Cancelar
+        </button>
+        <button
+          type="button"
+          class="confirmar-troca-rpg"
+          [disabled]="!selecionada()"
+          (click)="confirmar()"
+        >
+          Confirmar troca
+        </button>
+      </div>
+    </article>
+  </div>
+}

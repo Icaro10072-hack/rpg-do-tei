@@ -1,0 +1,163 @@
+import { CartaBase } from '../models';
+
+/**
+ * Banco de dados central das cartas (era o `cartas.js`).
+ * Os caminhos das imagens já incluem `fotos/` — a pasta vive em `public/fotos`.
+ */
+export const BANCO_DE_CARTAS: CartaBase[] = [
+  // --- CARTAS DO LOTE 1 ---
+  { id: 'guerreiro', nome: 'Guerreiro', vida: 5, dano: 1, img: 'fotos/guerreiro.png', qtd: 4 },
+  { id: 'barbaro', nome: 'Bárbaro', vida: 4, dano: 2, img: 'fotos/barbaro.png', qtd: 3 },
+  { id: 'goblin', nome: 'Goblin', vida: 4, dano: 2, img: 'fotos/goblin.png', qtd: 3 },
+  { id: 'ladrao', nome: 'Ladrão', vida: 5, dano: 0, img: 'fotos/ladrão.png', qtd: 2 },
+  { id: 'necromante', nome: 'Necromante', vida: 5, dano: 1, img: 'fotos/necromante.png', qtd: 2 },
+  { id: 'ork', nome: 'Ork', vida: 3, dano: 3, img: 'fotos/ork.png', qtd: 2 },
+  {
+    id: 'triogoblin',
+    nome: 'Trio de Goblin',
+    vida: 6,
+    dano: 2,
+    img: 'fotos/trio de goblin.png',
+    qtd: 2,
+  },
+  { id: 'unidao', nome: 'Unidão', vida: 4, dano: 1, img: 'fotos/unidão.png', qtd: 2 },
+  {
+    id: 'cavaleiro',
+    nome: 'Cavaleiro das Trevas',
+    vida: 4,
+    dano: 2,
+    img: 'fotos/cavaleiro das trevas.png',
+    qtd: 2,
+  },
+  { id: 'curandeiro', nome: 'Curandeiro', vida: 4, dano: 0, img: 'fotos/curandeiro.png', qtd: 2 },
+  { id: 'ctrlc', nome: 'Ctrl C', vida: 1, dano: 1, img: 'fotos/ctrl c.png', qtd: 1 },
+  { id: 'ctrlv', nome: 'Ctrl V', vida: 1, dano: 1, img: 'fotos/ctrl v.png', qtd: 1 },
+
+  // --- CARTAS DO LOTE 2 ---
+  { id: 'arqueiro', nome: 'Arqueiro', vida: 3, dano: 2, img: 'fotos/arqueiro.png', qtd: 3 },
+  { id: 'bruxo', nome: 'Bruxo', vida: 4, dano: 0, img: 'fotos/bruxo.png', qtd: 4 },
+  { id: 'barril', nome: 'Barril', vida: 5, dano: 0, img: 'fotos/barril.png', qtd: 3 },
+  {
+    id: 'barrilbarbaro',
+    nome: 'Barril de Bárbaro',
+    vida: 2,
+    dano: 2,
+    img: 'fotos/barril de barbaro.png',
+    qtd: 2,
+  },
+  {
+    id: 'barrilgoblin',
+    nome: 'Barril de Goblin',
+    vida: 3,
+    dano: 0.75,
+    img: 'fotos/barril de goblin.png',
+    qtd: 2,
+  },
+  { id: 'besta', nome: 'Besta', vida: 0, dano: 0, img: 'fotos/besta.png', qtd: 2 },
+  { id: 'velux', nome: 'Velux', vida: 0, dano: 0, img: 'fotos/velux.png', qtd: 2 },
+  { id: 'adiv', nome: 'Adiv', vida: 0, dano: 0, img: 'fotos/adiv.png', qtd: 2 },
+  { id: 'recuperida', nome: 'Recuperida', vida: 0, dano: 0, img: 'fotos/recuperida.png', qtd: 2 },
+  {
+    id: 'pocaotraicao',
+    nome: 'Poção da Traição',
+    vida: 0,
+    dano: 0,
+    img: 'fotos/poção da traição.png',
+    qtd: 2,
+  },
+
+  // --- CARTAS DO LOTE 3 ---
+  {
+    id: 'pocaogelo',
+    nome: 'Poção de Gelo',
+    vida: 0,
+    dano: 0,
+    img: 'fotos/poção de gelo.png',
+    qtd: 2,
+  },
+  {
+    id: 'Bumerskeleton',
+    nome: 'Bumerskeleton',
+    vida: 3,
+    dano: 1,
+    img: 'fotos/bumerskeleton.png',
+    qtd: 2,
+  },
+  { id: 'mensageiro', nome: 'Mensageiro', vida: 2, dano: 3, img: 'fotos/mensageiro.png', qtd: 2 },
+  {
+    id: 'cavalotroia',
+    nome: 'Cavalo de Tróia',
+    vida: 1,
+    dano: 0,
+    img: 'fotos/cavalo de troia.png',
+    qtd: 2,
+  },
+  { id: 'criador', nome: 'Criador', vida: 2, dano: 2, img: 'fotos/criador.png', qtd: 2 },
+  { id: 'escudo_item', nome: 'Escudo', vida: 0, dano: 0, img: 'fotos/escudo.png', qtd: 2 },
+  { id: 'fogueira', nome: 'Fogueira', vida: 0, dano: 0, img: 'fotos/fogueira.png', qtd: 2 },
+  { id: 'separado', nome: 'Separado', vida: 3, dano: 2, img: 'fotos/separado.png', qtd: 1 },
+  { id: 'separado2', nome: 'Separadois', vida: 3, dano: 2, img: 'fotos/separado 2.png', qtd: 1 },
+  {
+    id: 'viajante',
+    nome: 'Viajante do Tempo',
+    vida: 4,
+    dano: 1,
+    img: 'fotos/viajante do tempo.png',
+    qtd: 2,
+  },
+  {
+    id: 'incendiario',
+    nome: 'Incendiário',
+    vida: 4,
+    dano: 2,
+    img: 'fotos/incendiário.png',
+    qtd: 3,
+  },
+
+  // --- CARTAS DO LOTE 4 ---
+  { id: 'vampi7', nome: 'Vampi7', vida: 0, dano: 0, img: 'fotos/Vampi7.png', qtd: 2 },
+  { id: 'portable', nome: 'Portable', vida: 2, dano: 1, img: 'fotos/portable.png', qtd: 2 },
+  { id: 'plus_life', nome: 'Plus Life', vida: 0, dano: 0, img: 'fotos/plus_life.png', qtd: 2 },
+  { id: 'reviverta', nome: 'Reviverta', vida: 0, dano: 0, img: 'fotos/reviverta.png', qtd: 2 },
+  { id: 'cracker', nome: 'Cracker', vida: 0, dano: 0, img: 'fotos/cracker.png', qtd: 2 },
+  { id: 'allsforms', nome: 'Allsforms', vida: 0, dano: 0, img: 'fotos/allsforms.png', qtd: 2 },
+  {
+    id: 'dupliquetion',
+    nome: 'Dupliquetion',
+    vida: 0,
+    dano: 0,
+    img: 'fotos/dupliquetion.png',
+    qtd: 2,
+  },
+  { id: 'auvex', nome: 'Auvex', vida: 0, dano: 0, img: 'fotos/auvex.png', qtd: 2 },
+  { id: 'mago', nome: 'Mago', vida: 3, dano: 2, img: 'fotos/mago.png', qtd: 4 },
+  {
+    id: 'triobarbaros',
+    nome: 'Trio de Bárbaros',
+    vida: 9,
+    dano: 3,
+    img: 'fotos/trio de barbaro.png',
+    qtd: 2,
+  },
+];
+
+/** Cartas de suporte/poção (não são tropas). Era `suportesReais` no main.js. */
+export const SUPORTES_REAIS: readonly string[] = [
+  'besta',
+  'recuperida',
+  'velux',
+  'pocaotraicao',
+  'adiv',
+  'pocaogelo',
+  'escudo_item',
+  'cavalotroia',
+  'fogueira',
+  'vampi7',
+  'portable',
+  'plus_life',
+  'reviverta',
+  'cracker',
+  'allsforms',
+  'dupliquetion',
+  'auvex',
+];

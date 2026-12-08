@@ -1,0 +1,80 @@
+@if (info(); as i) {
+  <div
+    id="modal-carta-rpg"
+    class="modal-carta-rpg"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-modal-carta-rpg"
+    (click)="fecharNoFundo($event)"
+  >
+    <article class="modal-carta-conteudo-rpg">
+      <button
+        type="button"
+        id="fechar-modal-carta-rpg"
+        class="fechar-modal-carta-rpg"
+        aria-label="Fechar detalhes da carta"
+        (click)="detalhe.fechar()"
+      >
+        ×
+      </button>
+      <div id="conteudo-modal-carta-rpg">
+        <header class="cabecalho-modal-carta-rpg">
+          <span>{{ i.era }} · {{ i.carta.tipo }}</span>
+          <h2 id="titulo-modal-carta-rpg">{{ i.nome }}</h2>
+          <p
+            class="estado-modal-carta-rpg"
+            [class.estado-liberado-rpg]="i.liberada"
+            [class.estado-bloqueado-rpg]="!i.liberada"
+          >
+            @if (i.liberada) {
+              ✓ Desbloqueada · x{{ i.quantidade }} na coleção
+            } @else {
+              🔒 Ainda bloqueada · {{ i.requisito }}
+            }
+          </p>
+        </header>
+        <div class="corpo-modal-carta-rpg">
+          <div
+            class="variantes-modal-carta-rpg"
+            [class.possui-duas-variantes-rpg]="i.variantes.length > 1"
+          >
+            @for (v of i.variantes; track v.id) {
+              <figure>
+                <img [src]="v.img" [alt]="'Carta ' + v.nome" />
+                @if (i.variantes.length > 1) {
+                  <figcaption>{{ v.nome }}</figcaption>
+                }
+              </figure>
+            }
+          </div>
+          <div class="descricao-modal-carta-rpg">
+            @if (i.carta.tipo === 'Tropa') {
+              <div class="atributos-modal-carta-rpg">
+                @for (v of i.variantes; track v.id) {
+                  <div>
+                    @if (i.variantes.length > 1) {
+                      <small>{{ v.nome }}</small>
+                    }
+                    <span>❤️ {{ v.vida }} de vida</span>
+                    <span>⚔️ {{ v.dano }} de dano</span>
+                  </div>
+                }
+              </div>
+            }
+            <span class="rotulo-descricao-modal-rpg">COMO FUNCIONA</span>
+            <p>{{ i.descricao }}</p>
+            @if (i.grupo) {
+              <div class="aviso-variantes-modal-rpg">
+                Um único desbloqueio libera as duas variações. Elas contam como uma só carta na
+                coleção, nos baús e na loja.
+              </div>
+            }
+            @if (!i.liberada) {
+              <small class="requisito-modal-carta-rpg">{{ i.requisito }}</small>
+            }
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+}

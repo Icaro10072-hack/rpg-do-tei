@@ -1,0 +1,85 @@
+<section id="pagina-cartas-rpg" class="pagina-menu-rpg pagina-menu-ativa">
+  <div class="cabecalho-secao-menu cabecalho-pagina-menu">
+    <div>
+      <span class="etiqueta-menu">ENCICLOPÉDIA</span>
+      <h2>Todas as cartas</h2>
+    </div>
+    <p>
+      Clique em uma carta para ampliá-la e ver seus atributos, sua habilidade e como desbloqueá-la.
+    </p>
+  </div>
+  <div class="filtros-colecao-rpg">
+    <label class="busca-cartas-rpg">
+      <span aria-hidden="true">⌕</span>
+      <input
+        id="busca-cartas-rpg"
+        type="search"
+        placeholder="Buscar carta..."
+        autocomplete="off"
+        [value]="busca()"
+        (input)="busca.set($any($event.target).value)"
+      />
+    </label>
+    <div class="filtros-era-rpg" role="group" aria-label="Filtrar cartas por era">
+      @for (f of filtros; track f.id) {
+        <button
+          type="button"
+          class="filtro-era"
+          [class.ativo]="filtroEra() === f.id"
+          (click)="filtroEra.set(f.id)"
+        >
+          {{ f.rotulo }}
+        </button>
+      }
+    </div>
+  </div>
+  <p id="resultado-colecao-rpg" class="resultado-colecao-rpg" aria-live="polite">{{ resumo() }}</p>
+  <div id="grade-colecao-rpg" class="grade-colecao-rpg">
+    @for (carta of filtradas(); track carta.id) {
+      @let quantidade = progresso.quantidade(carta.id);
+      @let liberada = quantidade > 0;
+      @let grupo = catalogo.grupoDe(carta.id);
+      @let nome = catalogo.nomeExibicao(carta);
+      <article
+        class="carta-colecao-rpg"
+        [class.carta-colecao-liberada]="liberada"
+        [class.carta-colecao-bloqueada]="!liberada"
+        tabindex="0"
+        role="button"
+        [attr.aria-label]="'Abrir detalhes de ' + nome"
+        (click)="abrir(carta, $event)"
+        (keydown.enter)="abrirTeclado(carta, $event)"
+        (keydown.space)="abrirTeclado(carta, $event)"
+      >
+        <div class="imagem-carta-colecao">
+          <img [src]="carta.img" [alt]="'Ilustração da carta ' + nome" />
+          @if (grupo) {
+            <span class="selo-variacoes-carta-rpg">2 variações</span>
+          }
+          @if (liberada) {
+            <span class="selo-carta-liberada">x{{ quantidade }}</span>
+          } @else {
+            <span class="selo-carta-bloqueada"
+              >🔒 {{ carta.pontos !== null ? carta.pontos + ' pts' : 'Baú ou loja' }}</span
+            >
+          }
+        </div>
+        <div class="conteudo-carta-colecao">
+          <div class="topo-carta-colecao">
+            <span>{{ nomeEraCurto(carta) }}</span
+            ><small>{{ carta.tipo }}</small>
+          </div>
+          <h3>{{ nome }}</h3>
+          @if (carta.tipo === 'Tropa') {
+            <div class="atributos-carta-colecao">
+              <span>❤️ {{ carta.vida }}</span
+              ><span>⚔️ {{ carta.dano }}</span>
+            </div>
+          }
+          <p>{{ catalogo.descricaoExibicao(carta) }}</p>
+          <span class="acao-detalhes-carta-rpg">Ver carta completa</span>
+        </div>
+      </article>
+    }
+  </div>
+</section>

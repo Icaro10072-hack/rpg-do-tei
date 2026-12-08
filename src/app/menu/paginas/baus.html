@@ -1,0 +1,59 @@
+<section id="pagina-baus-rpg" class="pagina-menu-rpg pagina-menu-ativa">
+  <div class="cabecalho-secao-menu cabecalho-pagina-menu">
+    <div>
+      <span class="etiqueta-menu">RECOMPENSAS</span>
+      <h2>Baús de vitória</h2>
+    </div>
+    <p>
+      Vitórias 1v1 concedem até 4 baús por dia. Os baús da trilha são extras e podem conter cartas
+      da sua era, repetidas ou moedas.
+    </p>
+  </div>
+  <div class="cofre-baus-rpg">
+    <div class="bau-principal-rpg" [class.bau-abrindo]="abrindo()" aria-hidden="true">
+      <span>📦</span><i></i>
+    </div>
+    <div class="cofre-baus-info">
+      <span class="etiqueta-menu">SEU COFRE</span>
+      <strong
+        ><span id="cofre-quantidade-baus">{{ progresso.baus() }}</span> baú(s)</strong
+      >
+      <p id="texto-limite-baus-rpg">
+        {{
+          progresso.bausRestantesHoje() > 0
+            ? 'Você ainda pode conquistar ' + progresso.bausRestantesHoje() + ' baú(s) hoje.'
+            : 'O limite de 4 baús de vitória de hoje foi alcançado.'
+        }}
+      </p>
+      <button type="button" id="btn-abrir-bau" [disabled]="progresso.baus() <= 0" (click)="abrir()">
+        {{ progresso.baus() > 0 ? 'Abrir um baú' : 'Nenhum baú disponível' }}
+      </button>
+      <span id="mensagem-bau-rpg" class="mensagem-bau-rpg" aria-live="polite">{{
+        baus.mensagem()
+      }}</span>
+    </div>
+  </div>
+  <div class="regras-pontuacao-rpg">
+    <article>
+      <span>🏆</span>
+      <div>
+        <strong>+10 / −5 pontos</strong>
+        <p>vitória / derrota no 1v1</p>
+      </div>
+    </article>
+    <article>
+      <span>📦</span>
+      <div>
+        <strong>Até 4 baús</strong>
+        <p>conquistados por dia</p>
+      </div>
+    </article>
+    <article>
+      <span>⌛</span>
+      <div>
+        <strong>1453 • 1789 • 2026</strong>
+        <p>marcos finais das eras</p>
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,132 @@
+<section id="pagina-inicio-rpg" class="pagina-menu-rpg pagina-menu-ativa">
+  <div class="painel-era-destaque">
+    <div class="era-destaque-texto">
+      <span class="etiqueta-menu">PROGRESSÃO ATUAL</span>
+      <h1>
+        <button
+          type="button"
+          class="botao-era-destaque"
+          routerLink="/eras"
+          aria-label="Abrir caminho da era"
+        >
+          <span id="menu-titulo-era">{{ progresso.eraAtual().nome }}</span><small
+            >Ver caminho ›</small
+          >
+        </button>
+      </h1>
+      <p id="menu-proxima-recompensa">{{ textoProximaRecompensa() }}</p>
+      <div
+        class="barra-progresso-era"
+        role="progressbar"
+        aria-label="Progresso até a próxima carta"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="pontosPct()"
+      >
+        <span id="menu-barra-progresso" [style.width.%]="progresso.percentualFaixa()"></span>
+      </div>
+      <div class="legenda-progresso">
+        <span id="menu-pontos-atuais">{{ progresso.pontos() }} pontos</span>
+        <span id="menu-pontos-meta">{{
+          progresso.proximoMarco()
+            ? 'Próxima: ' + progresso.proximoMarco()!.pontos
+            : 'Trilha completa'
+        }}</span>
+      </div>
+    </div>
+    <div class="portal-eras" aria-hidden="true">
+      <div
+        class="portal-era portal-medieval"
+        [class.portal-ativo]="progresso.eraAtualId() === 'medieval'"
+      >
+        <span>🏰</span><small>Medieval</small>
+      </div>
+      <div class="trilha-portal"></div>
+      <div
+        class="portal-era portal-moderna"
+        [class.portal-ativo]="progresso.eraAtualId() === 'moderna'"
+      >
+        <span>⚙️</span><small>Moderna</small>
+      </div>
+      <div class="trilha-portal"></div>
+      <div
+        class="portal-era portal-contemporanea"
+        [class.portal-ativo]="progresso.eraAtualId() === 'contemporanea'"
+      >
+        <span>💻</span><small>Contemporânea</small>
+      </div>
+    </div>
+  </div>
+
+  <section class="atalhos-baus-rpg" aria-labelledby="titulo-baus-inicio-rpg">
+    <div class="cabecalho-baus-inicio-rpg">
+      <div>
+        <span class="etiqueta-menu">RECOMPENSAS DE VITÓRIA</span>
+        <h2 id="titulo-baus-inicio-rpg">Seus quatro espaços de baú</h2>
+      </div>
+      <p id="texto-baus-inicio-rpg">{{ textoBaus() }}</p>
+    </div>
+    <div class="grade-slots-baus-rpg" aria-label="Baús disponíveis">
+      @for (i of slots; track i) {
+        <button
+          type="button"
+          class="slot-bau-rpg"
+          [class.slot-bau-preenchido]="i < preenchidos()"
+          [class.slot-bau-abrindo]="slotAbrindo() === i"
+          [disabled]="i >= preenchidos()"
+          [attr.aria-label]="
+            i < preenchidos()
+              ? 'Abrir baú do espaço ' + (i + 1)
+              : 'Espaço de baú ' + (i + 1) + ' vazio'
+          "
+          (click)="abrirBau(i)"
+        >
+          <img src="fotos/bau-recompensa.png" alt="" /><small>{{
+            i < preenchidos() ? 'ABRIR' : 'VAZIO'
+          }}</small>
+        </button>
+      }
+    </div>
+    <p id="mensagem-baus-inicio-rpg" class="mensagem-baus-inicio-rpg" aria-live="polite">
+      {{ baus.mensagem() }}
+    </p>
+  </section>
+
+  <div class="cabecalho-secao-menu">
+    <div>
+      <span class="etiqueta-menu">ESCOLHA A BATALHA</span>
+      <h2>Modos de jogo</h2>
+    </div>
+    <p>
+      A coleção começa com Guerreiro, Bárbaro, Mago e Escudo. A batalha usa 5 cartas sorteadas pelas
+      quantidades de cada tipo.
+    </p>
+  </div>
+
+  <div class="grade-modos-rpg">
+    @for (m of modos; track m.modo) {
+      <article class="modo-rpg" [class]="m.classe">
+        <span class="modo-rpg-icone" aria-hidden="true">{{ m.icone }}</span>
+        <div class="modo-rpg-conteudo">
+          <span class="modo-rpg-tipo">{{ m.tipo }}</span>
+          <h3>{{ m.titulo }}</h3>
+          <p>{{ m.texto }}</p>
+          <ul>
+            @for (item of m.itens; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+        <button
+          type="button"
+          class="btn-jogar-modo"
+          [class.btn-jogar-principal]="m.principal"
+          [disabled]="m.desabilitado"
+          (click)="jogar(m)"
+        >
+          {{ m.botao }}
+        </button>
+      </article>
+    }
+  </div>
+</section>

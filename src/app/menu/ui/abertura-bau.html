@@ -1,0 +1,50 @@
+@if (visivel() && baus.abertura(); as a) {
+  <div
+    class="abertura-bau-rpg"
+    [class.abertura-bau-supremo-rpg]="a.supremo"
+    [class.bau-entrou-rpg]="entrou()"
+    [class.bau-prestes-abrir-rpg]="prestes()"
+    [class.bau-estourou-rpg]="revelou()"
+    [class.premio-visivel-rpg]="revelou()"
+    [class.abertura-bau-saindo-rpg]="saindo()"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-premio-bau-rpg"
+    (click)="fundo($event)"
+  >
+    <div class="palco-abertura-bau-rpg">
+      <button
+        type="button"
+        class="btn-pular-bau-rpg"
+        aria-label="Pular animação do baú"
+        [hidden]="revelou()"
+        (click)="revelar()"
+      >
+        Pular
+      </button>
+      <span class="etiqueta-abertura-bau-rpg">{{ rotulo() }}</span>
+      <div class="luz-abertura-bau-rpg" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="bau-animado-rpg" aria-hidden="true">
+        <img src="fotos/bau-recompensa.png" alt="" />
+        <span class="feixe-bau-rpg"></span>
+      </div>
+      <article class="premio-revelado-bau-rpg">
+        <small>{{ a.premio.etiqueta }}</small>
+        <div class="visual-premio-bau-rpg">
+          @if (a.premio.tipo === 'carta') {
+            <img [src]="a.premio.imagem" [alt]="'Carta ' + a.premio.titulo" />
+          } @else {
+            <span class="icone-premio-bau-rpg" aria-hidden="true">{{
+              a.premio.icone || '🪙'
+            }}</span>
+          }
+        </div>
+        <h2 id="titulo-premio-bau-rpg">{{ a.premio.titulo }}</h2>
+        <p>{{ a.premio.descricao }}</p>
+        <button type="button" class="btn-continuar-bau-rpg" (click)="fechar()">Continuar</button>
+      </article>
+    </div>
+  </div>
+}
