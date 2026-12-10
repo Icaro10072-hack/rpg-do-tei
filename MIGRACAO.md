@@ -1,7 +1,7 @@
 # Migração do RPG do T&Í para Angular — Fase 1 (menu)
 
 ## O que já é Angular de verdade
-Tudo da tela inicial: **Início, Jornada das eras, Cartas (enciclopédia + modal), Baús, Loja (ofertas do dia + troca de repetidas)**,
+Tudo da tela inicial: **Início, Jornada das eras, Cartas (enciclopédia + modal), Baús e a Loja nova** (ofertas do dia, monstruário de trocas com carrossel, troca por carta nova ou por moedas, baús por era, pacotes de moedas "em breve"),
 animação de abertura de baú, progresso salvo no `localStorage` (mesma chave de antes: `rpg-do-tei-progresso-v2`, então o save antigo continua valendo).
 
 ## O que ainda é o jogo antigo (Fases 2+)
@@ -20,7 +20,7 @@ avisa o Angular (`postMessage`) que relê os pontos/baús. A única mudança nos
 | `rpgProgresso`, `salvarProgressoRpg`, pontos, trilha | `core/progresso.service.ts` (signals + computed)             |
 | `montarCatalogoRpg`, variantes (Ctrl C/V...)       | `core/catalogo.service.ts`                                   |
 | `concederPremioBauRpg`, `abrirBauRpg`              | `core/bau.service.ts`                                        |
-| `ofertasLojaRpg`, `comprarOfertaLojaRpg`, troca    | `core/loja.service.ts`                                       |
+| `ofertasLojaRpg`, `comprarOfertaLojaRpg`, trocas   | `core/loja.service.ts` + `menu/paginas/loja` + `menu/ui/monstruario-trocas` e `modal-configuracao-troca` |
 | `index.html` (as 5 `<section>`)                    | `menu/paginas/*.html` (uma página = um componente + uma rota) |
 | `renderizar...()` com `innerHTML`                  | templates com `@for` / `@if` / `{{ }}`                        |
 | `getElementById(...).textContent = ...`            | `computed()` — a tela atualiza sozinha                       |
@@ -30,7 +30,7 @@ avisa o Angular (`postMessage`) que relê os pontos/baús. A única mudança nos
 
 ## CSS
 Por enquanto o CSS do menu foi copiado inteiro para `src/styles.css` (global), para a tela ficar idêntica ao original
-(conferi por comparação de imagem: diferença < 0,3% dos pixels em todas as telas). Um bom exercício depois é mover
+(conferi por comparação de imagem com o menu original: 0% de pixels diferentes em todas as telas, inclusive na loja nova). Um bom exercício depois é mover
 cada bloco para o `.css` do componente dele.
 
 ## Próximas fases (sugestão)

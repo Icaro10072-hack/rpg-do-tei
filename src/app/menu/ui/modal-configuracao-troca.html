@@ -1,0 +1,114 @@
+@if (loja.configuracaoAberta()) {
+  <div
+    class="modal-troca-rpg modal-configuracao-troca-rpg"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-configuracao-troca-rpg"
+    (click)="fundo($event)"
+  >
+    <article class="modal-troca-conteudo-rpg configuracao-troca-conteudo-rpg">
+      <button
+        type="button"
+        class="fechar-modal-troca-rpg"
+        aria-label="Cancelar troca"
+        (click)="loja.fecharConfiguracao()"
+      >
+        ×
+      </button>
+      <span class="etiqueta-menu">ESCOLHER TROCA</span>
+      <h2 id="titulo-configuracao-troca-rpg">Escolha sua troca</h2>
+
+      <div class="opcoes-recompensa-principal-rpg" aria-label="Escolha o tipo de recompensa">
+        <button
+          type="button"
+          [class.selecionada]="!usandoMoedas()"
+          (click)="escolherPrincipal('carta')"
+        >
+          <span>🃏</span><strong>Carta nova</strong><small>{{ copias }} cópias repetidas</small>
+        </button>
+        <button
+          type="button"
+          [class.selecionada]="usandoMoedas()"
+          (click)="escolherPrincipal('moedas')"
+        >
+          <span>🪙</span><strong>Moedas</strong><small>Escolha o valor</small>
+        </button>
+      </div>
+
+      @if (usandoMoedas()) {
+        <div class="valores-moedas-troca-rpg" aria-label="Escolha o valor em moedas">
+          @for (v of valores; track v.moedas) {
+            <button
+              type="button"
+              [class.selecionada]="tipo() === v.moedas"
+              (click)="tipo.set(v.moedas)"
+            >
+              <span>{{ v.icone }}</span><strong
+                >{{ v.moedas === 1000 ? '1.000' : v.moedas }} moedas</strong
+              ><small>{{ v.quantidade }} cópias</small>
+            </button>
+          }
+        </div>
+      }
+
+      <div class="desenho-troca-rpg bloco-cartas-repetidas-troca-rpg">
+        <div class="cabecalho-cartas-repetidas-troca-rpg">
+          <span>🃏</span><strong>Cartas repetidas</strong
+          ><small>Escolha uma carta para trocar</small>
+        </div>
+        <input
+          class="busca-cartas-repetidas-troca-rpg"
+          type="search"
+          placeholder="Pesquisar carta..."
+          aria-label="Pesquisar cartas repetidas"
+          [value]="busca()"
+          (input)="busca.set($any($event.target).value)"
+        />
+        <div
+          class="lista-cartas-repetidas-troca-rpg"
+          role="listbox"
+          aria-label="Cartas repetidas disponíveis"
+        >
+          @for (carta of cartasFiltradas(); track carta.id) {
+            <button
+              type="button"
+              class="carta-repetida-opcao-rpg"
+              [class.selecionada]="idSelecionada() === carta.id"
+              role="option"
+              [attr.aria-selected]="idSelecionada() === carta.id"
+              (click)="idSelecionada.set(carta.id)"
+            >
+              <img [src]="carta.img" [alt]="catalogo.nomeExibicao(carta)" />
+              <strong>{{ catalogo.nomeExibicao(carta) }}</strong>
+              <small
+                >x{{ progresso.quantidade(carta.id) }} ·
+                {{ progresso.quantidade(carta.id) - 1 }} extras</small
+              >
+            </button>
+          }
+        </div>
+      </div>
+
+      <p
+        class="resumo-configuracao-troca-rpg"
+        [class.troca-configuracao-invalida-rpg]="!valido()"
+        aria-live="polite"
+      >
+        Necessário: {{ exigidas() }} cópias · disponíveis: {{ extras() }} extras.
+      </p>
+      <div class="acoes-modal-troca-rpg">
+        <button type="button" class="cancelar-troca-rpg" (click)="loja.fecharConfiguracao()">
+          Cancelar
+        </button>
+        <button
+          type="button"
+          class="confirmar-configuracao-troca-rpg"
+          [disabled]="!valido()"
+          (click)="continuar()"
+        >
+          Continuar
+        </button>
+      </div>
+    </article>
+  </div>
+}

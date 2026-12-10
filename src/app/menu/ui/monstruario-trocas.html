@@ -1,0 +1,23 @@
+<div
+  id="monstruario-trocas-rpg"
+  class="monstruario-trocas-rpg"
+  tabindex="0"
+  role="button"
+  (click)="abrir()"
+  (keydown.enter)="abrirTeclado($event)"
+  (keydown.space)="abrirTeclado($event)"
+>
+  <div #faixa class="faixa-ofertas-troca-rpg" style="animation: none">
+    @for (item of itens(); track $index) {
+      <div class="item-faixa-oferta-troca-rpg">
+        @if (item.imagem) {
+          <img [src]="item.imagem" [alt]="'Carta ' + item.titulo" />
+        } @else {
+          <span>{{ item.icone }}</span>
+        }
+        <strong>{{ item.titulo }}</strong><small>{{ item.detalhe }}</small>
+      </div>
+    }
+  </div>
+  <div class="legenda-carrossel-troca-rpg">Clique na exposição para escolher sua troca</div>
+</div>

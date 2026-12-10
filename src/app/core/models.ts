@@ -75,15 +75,16 @@ export interface Premio {
   imagem?: string;
 }
 
-export type TipoOferta = 'gratis' | 'carta' | 'bau-era' | 'bau-supremo';
+export type TipoOferta = 'gratis' | 'carta' | 'carta-vazia' | 'bau-era' | 'bau-supremo';
 
 export interface Oferta {
   id: string;
   tipo: TipoOferta;
-  etiqueta: string;
+  etiqueta?: string;
   titulo: string;
   descricao: string;
-  preco: number;
+  /** null = slot vazio (sem preço). */
+  preco: number | null;
   era?: EraId;
   icone?: string;
   imagem?: string;

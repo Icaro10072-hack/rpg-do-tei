@@ -5,11 +5,20 @@ import { ProgressoService } from '../core/progresso.service';
 import { CartaModal } from './ui/carta-modal';
 import { AberturaBau } from './ui/abertura-bau';
 import { ModalTroca } from './ui/modal-troca';
+import { ModalConfiguracaoTroca } from './ui/modal-configuracao-troca';
 
 /** Moldura do menu: topo com placar, navegação de baixo e os modais. O miolo vem do router. */
 @Component({
   selector: 'app-menu-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, CartaModal, AberturaBau, ModalTroca],
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    CartaModal,
+    AberturaBau,
+    ModalTroca,
+    ModalConfiguracaoTroca,
+  ],
   templateUrl: './menu-shell.html',
 })
 export class MenuShell {

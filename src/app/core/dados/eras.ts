@@ -7,17 +7,21 @@ export const PONTOS_DERROTA = 5;
 export const LIMITE_PONTOS = 2026;
 export const LIMITE_BAUS_DIA = 4;
 export const CARTAS_INICIAIS: readonly string[] = ['guerreiro', 'barbaro', 'mago', 'escudo_item'];
-export const COPIAS_EXTRAS_PARA_TROCA = 3;
+export const COPIAS_EXTRAS_PARA_TROCA = 5;
+/** Trocar cópias repetidas por moedas: quantas cópias extras -> quantas moedas. */
+export const TROCAS_MOEDAS = [
+  { quantidade: 15, moedas: 100, icone: '🪙' },
+  { quantidade: 25, moedas: 500, icone: '💰' },
+  { quantidade: 40, moedas: 1000, icone: '🏆' },
+];
 export const ORDEM_ERAS: readonly EraId[] = ['medieval', 'moderna', 'contemporanea'];
 
 /** Valores provisórios da loja: ficam centralizados aqui para balancear depois. */
 export const PRECOS_LOJA = {
   cartaEraAtual: 90,
   cartaOutraEra: 130,
-  bauEraAtual: 220,
-  bauOutraEra: 340,
-  bauEraFutura: 460,
-  bauSupremo: 1600,
+  /** Baú da era atual. Anterior = este - 40, próxima = este + 60, Supremo = este x 2. */
+  bauEraAtual: 160,
 };
 
 /** Cartas-irmãs que contam como uma só na coleção, nos baús e na loja. */
