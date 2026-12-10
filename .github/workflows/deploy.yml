@@ -36,6 +36,9 @@ jobs:
       - name: Build Angular app
         run: npx ng build --base-href /rpg-do-tei/
 
+      - name: Create 404.html for SPA routing
+        run: cp dist/rpg-do-tei/browser/index.html dist/rpg-do-tei/browser/404.html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
