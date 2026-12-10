@@ -1,19 +1,18 @@
 import { Component, computed, inject } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProgressoService } from '../core/progresso.service';
 
-/**
- * PONTE TEMPORÁRIA (Fase 1): a arena ainda é o jogo em JS puro, que mora em
- * `public/legacy`. Ele roda dentro de um <iframe> na mesma origem, então grava o
- * progresso no MESMO localStorage que o Angular lê. Quando a partida acaba e o
- * jogador clica em "Voltar ao menu", o jogo antigo avisa (postMessage) e o
- * Angular relê o progresso. Nas próximas fases esta tela é substituída pela
- * arena em Angular.
- */
 @Component({
   selector: 'app-arena-legada',
-  template: `<iframe class="arena-legada" [src]="url()" title="Arena de batalha"></iframe>`,
+  template: `
+    <iframe
+      class="arena-legada"
+      [src]="url()"
+      title="Arena de batalha"
+      allow="autoplay; fullscreen"
+    ></iframe>
+  `,
   styles: `
     :host {
       display: block;
@@ -21,6 +20,7 @@ import { ProgressoService } from '../core/progresso.service';
     .arena-legada {
       position: fixed;
       inset: 0;
+      z-index: 9999;
       width: 100%;
       height: 100%;
       border: 0;
@@ -35,11 +35,13 @@ export class ArenaLegada {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly progresso = inject(ProgressoService);
 
-  protected readonly url = computed(() => {
+  protected readonly url = computed<SafeResourceUrl>(() => {
     const modo = this.rota.snapshot.paramMap.get('modo') ?? 'pvp';
-    return this.sanitizer.bypassSecurityTrustResourceUrl(
-      `legacy/index.html?modo=${encodeURIComponent(modo)}`,
-    );
+    const baseHref = document.querySelector('base')?.getAttribute('href') ?? '/';
+    const baseNormalizada = baseHref.endsWith('/') ? baseHref : `${baseHref}/`;
+    const destino = `${baseNormalizada}legacy/index.html?modo=${encodeURIComponent(modo)}`;
+
+    return this.sanitizer.bypassSecurityTrustResourceUrl(destino);
   });
 
   protected aoReceberMensagem(evento: MessageEvent): void {
